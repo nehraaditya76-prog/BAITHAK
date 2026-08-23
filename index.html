@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baithak — The Old Cafe Adda</title>
+<meta name="description" content="Baithak — an old-school cafe adda for chai, coffee, food and conversations.">
+<meta name="theme-color" content="#0d1715">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Baithak — The Old Cafe Adda">
+<meta property="og:description" content="Pull up a chair. The chai's always on.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE0C6;
+    --paper-2:#E4D4AF;
+    --paper-light:#F6EEDC;
+    --ink:#2B2118;
+    --ink-soft:#4A3B2C;
+    --teal:#1F4B44;
+    --teal-dark:#153934;
+    --brass:#B8862E;
+    --brass-light:#D8AC55;
+    --brick:#8C2E1D;
+    --brick-dark:#6E2115;
+    --cream:#F9F3E4;
+    --line: rgba(43,33,24,0.18);
+    --shadow: 0 10px 30px rgba(43,33,24,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43,33,24,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  h1,h2,h3,.display{
+    font-family:'Rozha One', serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+  }
+  .mono{ font-family:'Courier Prime', monospace; }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* checkerboard divider — signature motif (Irani cafe floor tile) */
+  .checker{
+    height:14px;
+    width:100%;
+    background-image: repeating-conic-gradient(var(--ink) 0% 25%, var(--paper-light) 0% 50%);
+    background-size: 14px 14px;
+    opacity:0.9;
+  }
+  .checker.brass{
+    background-image: repeating-conic-gradient(var(--brass) 0% 25%, var(--teal-dark) 0% 50%);
+  }
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky; top:0; z-index:60;
+    background:var(--teal);
+    color:var(--cream);
+    border-bottom:3px solid var(--brass);
+  }
+  .header-inner{
+    max-width:1180px; margin:0 auto; padding:14px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:14px; }
+  .brand-name{ font-size:1.7rem; color:var(--cream); line-height:1; }
+  .brand-tag{ font-size:0.68rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--brass-light); margin-top:3px; }
+  .logo-badge{ width:56px; height:56px; flex-shrink:0; }
+
+  nav.tabs{
+    display:flex; gap:4px; overflow-x:auto; padding:0 22px 12px;
+    max-width:1180px; margin:0 auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    background:transparent; border:1px solid rgba(249,243,228,0.35);
+    color:var(--cream); padding:7px 16px; border-radius:20px;
+    font-size:0.82rem; white-space:nowrap; transition:all .2s ease;
+    font-family:'Poppins'; letter-spacing:0.3px;
+  }
+  nav.tabs button:hover{ border-color:var(--brass-light); }
+  nav.tabs button.active{ background:var(--brass); border-color:var(--brass); color:var(--ink); font-weight:600; }
+
+  .cart-btn{
+    position:relative; background:var(--brick); color:var(--cream);
+    border:none; padding:10px 18px; border-radius:6px; font-size:0.9rem;
+    display:flex; align-items:center; gap:8px; font-weight:600;
+    box-shadow: 0 4px 0 var(--brick-dark);
+    transition: transform .18s ease;
+  }
+  .cart-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--brick-dark); }
+  .cart-count{
+    background:var(--cream); color:var(--brick); border-radius:50%;
+    min-width:20px; height:20px; font-size:0.72rem; display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    max-width:1180px; margin:0 auto; padding:64px 22px 40px;
+    display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center;
+  }
+  .hero h1{ font-size:3.6rem; color:var(--teal-dark); line-height:1.05; margin:0 0 14px; }
+  .hero h1 span{ color:var(--brick); }
+  .hero p.lede{ font-size:1.05rem; color:var(--ink-soft); max-width:480px; margin-bottom:22px; }
+  .hero-badges{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+  .pill{ border:1px solid var(--line); padding:6px 14px; border-radius:20px; font-size:0.78rem; background:var(--paper-light); color:var(--ink-soft); }
+  .cta-row{ display:flex; gap:14px; }
+  .btn-primary{
+    background:var(--teal); color:var(--cream); border:none; padding:13px 26px;
+    border-radius:4px; font-weight:600; font-size:0.95rem; box-shadow:0 4px 0 var(--teal-dark);
+  }
+  .btn-primary:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--teal-dark); }
+  .btn-outline{
+    background:transparent; border:1.5px solid var(--ink); color:var(--ink); padding:12px 24px;
+    border-radius:4px; font-weight:600; font-size:0.95rem;
+  }
+  .hero-art{
+    position:relative; background:var(--teal); border-radius:8px; padding:26px;
+    box-shadow:var(--shadow);
+  }
+  .hero-art .stamp-wrap{ display:flex; justify-content:center; }
+
+  /* ===== Menu sections ===== */
+  main{ max-width:1180px; margin:0 auto; padding:10px 22px 80px; }
+  .section-block{ margin-top:56px; scroll-margin-top:150px; }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:6px; }
+  .section-head h2{ font-size:2rem; color:var(--teal-dark); margin:0; }
+  .section-sub{ color:var(--ink-soft); font-size:0.88rem; margin:2px 0 18px; font-style:italic; }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:18px;
+  }
+  .card{
+    background:var(--paper-light); border:1px solid var(--line); border-radius:6px;
+    padding:16px; display:flex; flex-direction:column; gap:8px;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover{ box-shadow:var(--shadow); transform:translateY(-2px); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .card h3{ font-size:1.08rem; margin:0; color:var(--ink); line-height:1.25; }
+  .card .price{ font-family:'Courier Prime',monospace; font-weight:700; color:var(--brick); font-size:1rem; white-space:nowrap; }
+  .card .desc{ font-size:0.8rem; color:var(--ink-soft); flex-grow:1; line-height:1.4; }
+  .card .veg{ font-size:0.65rem; border:1px solid #3d7a3d; color:#2c5c2c; padding:2px 6px; border-radius:3px; width:fit-content; letter-spacing:0.5px;}
+  .card-bottom{ display:flex; justify-content:flex-end; align-items:center; margin-top:4px; flex-wrap:wrap; gap:8px; }
+  .qty-picker{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; width:100%; }
+  .qty-picker-label{ font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--ink-soft); }
+  .qty-select{
+    border:1px solid var(--line); border-radius:4px; padding:6px 8px; font-family:'Courier Prime';
+    font-size:0.82rem; background:var(--paper-light); color:var(--ink);
+  }
+  .add-btn{
+    background:var(--teal); color:var(--cream); border:none; padding:7px 14px; border-radius:4px;
+    font-size:0.8rem; font-weight:600; white-space:nowrap;
+  }
+  .qty-stepper{ display:flex; align-items:center; gap:10px; background:var(--teal); border-radius:4px; padding:4px 10px; }
+  .qty-stepper button{ background:none; border:none; color:var(--cream); font-size:1rem; font-weight:700; }
+  .qty-stepper span{ color:var(--cream); font-family:'Courier Prime'; min-width:14px; text-align:center; }
+  .in-cart-tag{ font-size:0.68rem; color:#2c5c2c; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; }
+
+  /* ===== Cart Drawer ===== */
+  .overlay{ position:fixed; inset:0; background:rgba(20,15,10,0.5); z-index:80; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:-420px; width:400px; max-width:92vw; height:100%;
+    background:var(--cream); z-index:90; box-shadow:-6px 0 24px rgba(0,0,0,0.25);
+    display:flex; flex-direction:column; transition:right .3s ease;
+  }
+  .drawer.show{ right:0; }
+  .drawer-head{ background:var(--teal); color:var(--cream); padding:18px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .drawer-head h2{ font-size:1.4rem; margin:0; }
+  .drawer-head button{ background:none; border:none; color:var(--cream); font-size:1.4rem; }
+  .drawer-body{ flex:1; overflow-y:auto; padding:14px 20px; }
+  .cart-item{ display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line); align-items:center; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info h4{ margin:0 0 4px; font-size:0.92rem; font-family:'Poppins'; font-weight:600; }
+  .cart-item-info .unit{ font-size:0.75rem; color:var(--ink-soft); font-family:'Courier Prime'; }
+  .cart-item .remove{ background:none; border:none; color:var(--brick); font-size:0.72rem; text-decoration:underline; margin-top:4px; padding:0;}
+  .empty-cart{ text-align:center; padding:50px 10px; color:var(--ink-soft); }
+  .drawer-foot{ padding:16px 20px 22px; border-top:2px solid var(--line); background:var(--paper-light); }
+  .subtotal-row{ display:flex; justify-content:space-between; font-family:'Courier Prime'; font-size:1.05rem; margin-bottom:14px; font-weight:700; }
+  .checkout-btn{ width:100%; background:var(--brick); color:var(--cream); border:none; padding:14px; border-radius:5px; font-weight:700; font-size:1rem; box-shadow:0 4px 0 var(--brick-dark); }
+  .checkout-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--brick-dark); }
+  .checkout-btn:disabled{ background:#a99; opacity:0.5; box-shadow:none; }
+
+  /* ===== Modal (checkout / confirmation) ===== */
+  .modal{
+    position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+    background:rgba(20,15,10,0.55); opacity:0; pointer-events:none; transition:opacity .25s ease; padding:20px;
+  }
+  .modal.show{ opacity:1; pointer-events:auto; }
+  .modal-card{
+    background:var(--cream); width:460px; max-width:100%; max-height:88vh; overflow-y:auto;
+    border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.35); position:relative;
+  }
+  .modal-head{ background:var(--teal); color:var(--cream); padding:18px 22px; display:flex; justify-content:space-between; align-items:center; }
+  .modal-head h2{ margin:0; font-size:1.35rem; }
+  .modal-head button{ background:none; border:none; color:var(--cream); font-size:1.3rem; }
+  .modal-body{ padding:22px; }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:0.78rem; font-weight:600; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:4px;
+    font-family:'Poppins'; font-size:0.92rem; background:var(--paper-light); color:var(--ink);
+  }
+  .field textarea{ resize:vertical; min-height:60px; }
+  .upi-box{ background:var(--paper-light); border:1px dashed var(--line); border-radius:8px; padding:16px; text-align:center; }
+  .upi-qr-img{ width:170px; height:auto; margin:0 auto 10px; border-radius:6px; border:1px solid var(--line); }
+  .upi-id{ font-size:0.85rem; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .upi-hint{ font-size:0.76rem; color:var(--ink-soft); line-height:1.4; }
+  .radio-row{ display:flex; gap:10px; }
+  .radio-opt{ flex:1; border:1.5px solid var(--line); border-radius:5px; padding:10px; text-align:center; font-size:0.85rem; cursor:pointer; }
+  .radio-opt.sel{ border-color:var(--teal); background:var(--teal); color:var(--cream); font-weight:600; }
+  .order-summary{ background:var(--paper-light); border:1px dashed var(--line); border-radius:6px; padding:12px 14px; margin-bottom:16px; font-family:'Courier Prime'; font-size:0.82rem; }
+  .order-summary .row{ display:flex; justify-content:space-between; padding:2px 0; }
+  .order-summary .total{ border-top:1px solid var(--line); margin-top:6px; padding-top:6px; font-weight:700; font-size:0.95rem;}
+  .place-order-btn{ width:100%; background:var(--brick); color:var(--cream); border:none; padding:14px; border-radius:5px; font-weight:700; font-size:1rem; box-shadow:0 4px 0 var(--brick-dark); }
+  .place-order-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--brick-dark); }
+  .print-btn{
+    width:100%; background:var(--teal); color:var(--cream); border:none; padding:12px; border-radius:5px;
+    font-weight:700; font-size:0.92rem; margin-top:10px; box-shadow:0 4px 0 var(--teal-dark);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .print-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--teal-dark); }
+  @media print{
+    body *{ visibility:hidden; }
+    #printArea, #printArea *{ visibility:visible; }
+    #printArea{
+      position:absolute; top:0; left:0; width:100%; margin:0; padding:24px;
+      background:#fff !important;
+    }
+    .no-print{ display:none !important; }
+    .modal{ position:static; background:none; padding:0; }
+    .modal-card{ box-shadow:none; max-height:none; overflow:visible; width:100%; }
+  }
+
+  /* Token / confirmation ticket */
+  .ticket{ text-align:center; padding:10px 6px 4px; }
+  .ticket .stamp-circle{ margin:0 auto 14px; }
+  .ticket h3{ font-size:0.85rem; text-transform:uppercase; letter-spacing:2px; color:var(--ink-soft); margin:0 0 6px;}
+  .token-number{ font-family:'Courier Prime'; font-size:2.6rem; font-weight:700; color:var(--brick); letter-spacing:2px; margin:6px 0 14px; }
+  .ticket-divider{ border:none; border-top:2px dashed var(--line); margin:18px 0; }
+  .ticket-detail{ text-align:left; font-family:'Courier Prime'; font-size:0.82rem; line-height:1.9; }
+  .ticket-detail .row{ display:flex; justify-content:space-between; }
+  .ticket-note{ font-size:0.78rem; color:var(--ink-soft); margin-top:16px; font-style:italic; }
+
+  /* ===== Chatbot ===== */
+  .chat-toggle{
+    position:fixed; bottom:22px; right:22px; z-index:70;
+    background:var(--brick); color:var(--cream); border:none; border-radius:50%;
+    width:60px; height:60px; box-shadow:0 6px 18px rgba(0,0,0,0.3); font-size:1.6rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chat-window{
+    position:fixed; bottom:96px; right:22px; width:340px; max-width:90vw; height:440px; z-index:70;
+    background:var(--cream); border-radius:10px; box-shadow:0 14px 40px rgba(0,0,0,0.3);
+    display:flex; flex-direction:column; overflow:hidden;
+    transform:translateY(20px) scale(0.97); opacity:0; pointer-events:none; transition:all .22s ease;
+  }
+  .chat-window.show{ transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+  .chat-head{ background:var(--teal); color:var(--cream); padding:14px 16px; display:flex; align-items:center; gap:10px; }
+  .chat-head .dot{ width:9px; height:9px; border-radius:50%; background:#5fd465; }
+  .chat-head strong{ font-size:0.95rem; }
+  .chat-head small{ display:block; font-size:0.7rem; color:var(--brass-light); }
+  .chat-body{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; background:var(--paper-light); }
+  .msg{ max-width:80%; padding:9px 12px; border-radius:12px; font-size:0.83rem; line-height:1.4; }
+  .msg.bot{ background:var(--cream); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:2px; }
+  .msg.user{ background:var(--teal); color:var(--cream); align-self:flex-end; border-bottom-right-radius:2px; }
+  .quick-replies{ display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 10px; background:var(--paper-light); }
+  .quick-replies button{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:5px 10px; font-size:0.72rem; }
+  .chat-input-row{ display:flex; border-top:1px solid var(--line); background:var(--cream); }
+  .chat-input-row input{ flex:1; border:none; padding:12px 14px; font-family:'Poppins'; font-size:0.85rem; background:transparent; }
+  .chat-input-row input:focus{ outline:none; }
+  .chat-input-row button{ background:var(--teal); color:var(--cream); border:none; padding:0 18px; font-weight:700; }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--teal-dark); color:var(--paper-light); padding:44px 22px 26px; margin-top:40px; }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px; }
+  .footer-inner h3{ color:var(--brass-light); font-size:1.3rem; margin:0 0 8px; }
+  .footer-inner p{ font-size:0.85rem; color:#cfd8d3; max-width:280px; line-height:1.6; }
+  .footer-col h4{ font-size:0.78rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--brass-light); margin-bottom:10px; }
+  .footer-col p, .footer-col a{ font-size:0.85rem; color:#cfd8d3; display:block; margin-bottom:6px; text-decoration:none; }
+  .footer-bottom{ text-align:center; font-size:0.72rem; color:#8ba39c; margin-top:30px; }
+
+  @media(max-width:860px){
+    .hero{ grid-template-columns:1fr; padding-top:36px; }
+    .hero h1{ font-size:2.5rem; }
+    .hero-art{ order:-1; }
+  }
+  @media(max-width:480px){
+    .brand-name{ font-size:1.3rem; }
+    .header-inner{ flex-wrap:wrap; }
+  }
+
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:2px; }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="three-container"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="logo-badge" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#D8AC55" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#D8AC55" stroke-width="1"/>
+        <path id="circlePath" d="M 50,50 m -33,0 a 33,33 0 1,1 66,0 a 33,33 0 1,1 -66,0" fill="none"/>
+        <text font-family="Courier Prime, monospace" font-size="7.2" fill="#F9F3E4" letter-spacing="2">
+          <textPath href="#circlePath" startOffset="2%">EST. BAITHAK · SINCE THE FIRST CUP ·</textPath>
+        </text>
+        <path d="M35 45 h30 v14 a15 13 0 0 1 -30 0 z" fill="none" stroke="#D8AC55" stroke-width="2.2"/>
+        <path d="M65 49 q8 0 8 7 q0 7 -8 7" fill="none" stroke="#D8AC55" stroke-width="2.2"/>
+        <path d="M40 41 q2 -4 0 -7 M46 41 q2 -4 0 -7 M52 41 q2 -4 0 -7" fill="none" stroke="#D8AC55" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">Baithak</div>
+        <div class="brand-tag">an adda for chai &amp; conversation</div>
+      </div>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      ☕ Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabNav"></nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div>
+    <h1>Pull up a chair.<br>The <span>chai's</span> always on.</h1>
+    <p class="lede">Baithak means a sitting — a gathering of old friends, new stories and unhurried afternoons. Since day one, we've kept the kettle warm and the bentwood chairs a little wobbly, just the way an old cafe should be.</p>
+    <div class="hero-badges">
+      <span class="pill">Open 7:00 AM – 11:00 PM</span>
+      <span class="pill">Dine-in &amp; Takeaway</span>
+      <span class="pill">7 Menu Sections · 80+ Items</span>
+    </div>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="scrollToMenu()">Browse the Menu</button>
+      <button class="btn-outline" onclick="openChat()">Ask Baithak Bot</button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="checker" style="margin-bottom:18px; border-radius:3px;"></div>
+    <div class="stamp-wrap">
+      <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="100" fill="#153934" stroke="#D8AC55" stroke-width="3"/>
+        <circle cx="110" cy="110" r="86" fill="none" stroke="#D8AC55" stroke-width="1"/>
+        <path id="heroPath" d="M 110,110 m -70,0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" fill="none"/>
+        <text font-family="Courier Prime, monospace" font-size="11.5" fill="#F9F3E4" letter-spacing="3">
+          <textPath href="#heroPath" startOffset="0%">★ BAITHAK CAFE ★ CHAI · COFFEE · ADDA ★</textPath>
+        </text>
+        <path d="M70 100 h60 v28 a30 26 0 0 1 -60 0 z" fill="none" stroke="#D8AC55" stroke-width="4"/>
+        <path d="M130 108 q16 0 16 14 q0 14 -16 14" fill="none" stroke="#D8AC55" stroke-width="4"/>
+        <path d="M80 92 q4 -8 0 -14 M92 92 q4 -8 0 -14 M104 92 q4 -8 0 -14" fill="none" stroke="#D8AC55" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="checker brass" style="margin-top:18px; border-radius:3px;"></div>
+  </div>
+</div>
+
+<div class="checker"></div>
+
+
+<!-- ===================== OUR STORY ===================== -->
+<section class="story-section" id="ourStory">
+  <div class="story-glass">
+    <div class="story-kicker mono">OUR STORY</div>
+    <h2>More than a cup of chai.</h2>
+    <p class="story-lede">Baithak was imagined as the kind of neighbourhood adda where nobody is rushed: a warm kettle, familiar flavours, old-cafe details and conversations that are allowed to run long. Our menu brings together cutting chai, coffee, bakery favourites and comfort food in a space inspired by the timeless cafes we grew up loving.</p>
+    <div class="story-timeline">
+      <article><span>01</span><h3>The Idea</h3><p>Create a welcoming adda built around chai, food and conversation.</p></article>
+      <article><span>02</span><h3>The First Cup</h3><p>Classic cafe flavours meet a warm, nostalgic Baithak identity.</p></article>
+      <article><span>03</span><h3>The Adda</h3><p>A place for friends, quick bites, long talks and unhurried evenings.</p></article>
+      <article><span>04</span><h3>Baithak Today</h3><p>Old-cafe soul with a modern ordering experience.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU ===================== -->
+<main id="menuTop">
+  <div id="menuContainer"></div>
+</main>
+
+<div class="checker brass"></div>
+
+
+<!-- ===================== FEEDBACK & REVIEWS ===================== -->
+<section class="feedback-section" id="feedback">
+  <div class="feedback-grid">
+    <div class="feedback-glass">
+      <div class="story-kicker mono">YOUR BAITHAK</div>
+      <h2>How was your experience?</h2>
+      <p>Leave a quick rating and a few words. Your review is saved on this device. The showcase below also contains clearly labelled sample reviews for layout demonstration.</p>
+      <form id="feedbackForm">
+        <div class="field"><label for="reviewName">Name</label><input id="reviewName" maxlength="40" required placeholder="Your name"></div>
+        <div class="field"><label>Rating</label><div class="star-picker" id="starPicker" aria-label="Choose rating">
+          <button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div></div>
+        <div class="field"><label for="reviewText">Feedback</label><textarea id="reviewText" maxlength="300" required placeholder="Tell us what you enjoyed..."></textarea></div>
+        <button class="btn-primary" type="submit">Submit Feedback</button>
+        <div class="feedback-status" id="feedbackStatus" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="reviews-glass">
+      <div class="story-kicker mono">REVIEW SHOWCASE · 200 SAMPLES</div>
+      <h2>What people are saying</h2>
+      <div id="reviewsList" class="reviews-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div style="max-width:320px;">
+      <h3>Baithak</h3>
+      <p>A neighbourhood cafe built on cutting chai, marble tables and conversations that run long. Come as you are, stay as long as you like.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>12, Heritage Lane<br>Old Market Road<br>Ghaziabad, UP</p>
+    </div>
+    <div class="footer-col">
+      <h4>Timings</h4>
+      <p>Mon – Sun<br>7:00 AM – 11:00 PM</p>
+    </div>
+    <div class="footer-col">
+      <h4>Reach Us</h4>
+      <a href="tel:+911234567890">+91 12345 67890</a>
+      <a href="mailto:adda@baithakcafe.in">adda@baithakcafe.in</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> Baithak Cafe. Made with kadak chai and old stories.</div>
+</footer>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2>Your Order</h2>
+    <button onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ===================== CHECKOUT MODAL ===================== -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Checkout</h2>
+      <button onclick="closeCheckout()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-summary" id="checkoutSummary"></div>
+      <form id="checkoutForm" onsubmit="return placeOrder(event)">
+        <div class="field">
+          <label for="custName">Full name</label>
+          <input id="custName" required placeholder="e.g. Rohan Mehta">
+        </div>
+        <div class="field">
+          <label for="custPhone">Phone number</label>
+          <input id="custPhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10">
+        </div>
+        <div class="field">
+          <label>Order type</label>
+          <div class="radio-row">
+            <div class="radio-opt sel" data-val="Dine-in" onclick="selectOrderType(this)">Dine-in</div>
+            <div class="radio-opt" data-val="Takeaway" onclick="selectOrderType(this)">Takeaway</div>
+          </div>
+        </div>
+        <div class="field" id="tableField">
+          <label for="tableNo">Table preference (optional)</label>
+          <input id="tableNo" placeholder="e.g. Window seat, Table 4">
+        </div>
+        <div class="field">
+          <label>Payment method</label>
+          <input type="hidden" id="payMethod" value="UPI">
+          <div class="payment-slabs" id="paymentSlabs">
+            <button type="button" class="payment-slab sel" data-pay="UPI" onclick="selectPayment(this)"><span class="pay-icon">▣</span><strong>UPI</strong><small>QR / UPI ID</small></button>
+            <button type="button" class="payment-slab" data-pay="Net Banking" onclick="selectPayment(this)"><span class="pay-icon">▤</span><strong>Net Banking</strong><small>Bank transfer</small></button>
+            <button type="button" class="payment-slab" data-pay="Card at Counter" onclick="selectPayment(this)"><span class="pay-icon">▱</span><strong>Card</strong><small>Pay at counter</small></button>
+            <button type="button" class="payment-slab" data-pay="Cash at Counter" onclick="selectPayment(this)"><span class="pay-icon">₹</span><strong>Cash</strong><small>Pay at counter</small></button>
+          </div>
+        </div>
+        <div class="payment-detail show" id="upiQrField">
+          <div class="payment-detail-head"><strong>Scan & Pay with UPI</strong><span class="amount-chip" id="upiPayAmount">₹0.00</span></div>
+          <div class="upi-box">
+            <img src="assets/images/upi-qr.jpg" alt="UPI QR code for Baithak Cafe" class="upi-qr-img" loading="lazy" decoding="async">
+            <div class="upi-id-row"><span class="upi-id" id="upiIdText">nehraaditya76@oksbi</span><button type="button" class="copy-btn" onclick="copyPaymentText('nehraaditya76@oksbi', this)">Copy</button></div>
+            <div class="upi-hint">Pay the exact total shown above using any UPI app. Never share your UPI PIN or OTP with anyone.</div>
+          </div>
+        </div>
+        <div class="payment-detail" id="netBankingField">
+          <div class="payment-detail-head"><strong>Net Banking / Bank Transfer</strong><span class="amount-chip" id="bankPayAmount">₹0.00</span></div>
+          <div class="bank-details">
+            <div><span>Account holder</span><strong>Baithak</strong></div>
+            <div><span>Bank</span><strong>swiz bank</strong></div>
+            <div><span>Account number</span><strong>963916969690</strong><button type="button" class="copy-btn" onclick="copyPaymentText('963916969690', this)">Copy</button></div>
+            <div><span>IFSC</span><strong>swiz1236969</strong><button type="button" class="copy-btn" onclick="copyPaymentText('swiz1236969', this)">Copy</button></div>
+          </div>
+          <div class="payment-note">Use these transfer details only if they are your intended demo/business banking details. Never enter banking passwords, OTPs or PINs on this site.</div>
+        </div>
+        <div class="payment-detail" id="counterPayField"><div class="counter-pay"><strong>Pay at the counter</strong><p>Complete your order now and pay by the selected method when you collect or dine in.</p></div></div>
+        <div class="verification-slab" id="paymentVerification">
+          <div class="verification-icon">✓</div>
+          <div>
+            <strong id="verificationTitle">Payment verification</strong>
+            <p id="verificationHelp">After completing UPI or Net Banking payment, enter the transaction/reference ID below. This demo submits the reference for verification; it does not contact the bank.</p>
+            <label class="verification-label" for="paymentRef">Transaction / Reference ID</label>
+            <div class="verification-row"><input id="paymentRef" maxlength="40" autocomplete="off" placeholder="e.g. UTR / UPI reference number"><span class="verification-state" id="verificationState">Required for online payment</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="custNote">Notes for the kitchen (optional)</label>
+          <textarea id="custNote" placeholder="Less spicy, extra chai patti, etc."></textarea>
+        </div>
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOKEN / CONFIRMATION MODAL ===================== -->
+<div class="modal" id="tokenModal">
+  <div class="modal-card">
+    <div class="modal-head no-print">
+      <h2>Order Confirmed</h2>
+      <button onclick="closeToken()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body ticket" id="printArea">
+      <div class="stamp-circle">
+        <svg width="80" height="80" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#8C2E1D" stroke-width="3"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#8C2E1D" stroke-width="1"/>
+          <text x="50" y="46" text-anchor="middle" font-family="Courier Prime" font-size="10" fill="#8C2E1D" font-weight="bold">BAITHAK</text>
+          <text x="50" y="60" text-anchor="middle" font-family="Courier Prime" font-size="8" fill="#8C2E1D">ORDER TAKEN</text>
+        </svg>
+      </div>
+      <h3>Your Token Number</h3>
+      <div class="token-number" id="tokenNumber">BTK-0000</div>
+      <p style="font-size:0.85rem; color:var(--ink-soft);">Please quote this number at the counter when your order is ready.</p>
+      <hr class="ticket-divider">
+      <div class="ticket-detail" id="tokenDetails"></div>
+      <p class="ticket-note">Thank you for sitting a while with us. — Team Baithak</p>
+      <button class="print-btn no-print" onclick="printReceipt()">🖨️ Print Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ORDER NOTIFICATION ===================== -->
+<div class="order-toast" id="orderToast" role="status" aria-live="polite"><span class="order-toast-icon">✓</span><div><strong>Order confirmed</strong><small id="orderToastText">Your Baithak order has been placed.</small></div></div>
+
+<!-- ===================== CHATBOT ===================== -->
+<div class="bot-mascot" id="botMascot" aria-hidden="true">
+  <div class="bot-steam bot-steam-a"></div><div class="bot-steam bot-steam-b"></div>
+  <div class="bot-head"><span class="bot-eye left"></span><span class="bot-eye right"></span><span class="bot-smile"></span></div>
+  <div class="bot-cup"><span class="bot-heart">♥</span></div><div class="bot-handle"></div>
+  <div class="bot-wave">⌁</div><div class="bot-bubble">Need chai help?</div>
+</div>
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Open chat">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="dot"></div>
+    <div>
+      <strong>Baithak Bot</strong>
+      <small>usually replies over a sip of chai</small>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick-replies" id="quickReplies"></div>
+  <div class="chat-input-row">
+    <input id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter') sendChat()">
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* =========================================================
+   MENU DATA
+   ========================================================= */
+const menuData = [
+  {
+    id:"hot", name:"Hot Drinks", sub:"Chai brewed slow, served kadak",
+    items:[
+      {n:"Kadak Chai", d:"Strong, milky, no-nonsense tea.", p:295, veg:true},
+      {n:"Adrak Chai", d:"Fresh ginger boiled deep into the brew.", p:325, veg:true},
+      {n:"Elaichi Chai", d:"Cardamom-forward, fragrant and warm.", p:325, veg:true},
+      {n:"Masala Chai", d:"Our house blend of five whole spices.", p:350, veg:true},
+      {n:"Irani Chai", d:"Silky, malai-topped, cafe classic.", p:395, veg:true},
+      {n:"Tulsi Chai", d:"Holy basil leaves, light and soothing.", p:315, veg:true},
+      {n:"Kesar Chai", d:"Saffron-steeped, a little indulgent.", p:450, veg:true},
+      {n:"Lemongrass Tea", d:"Citrusy and calming, caffeine-light.", p:325, veg:true},
+      {n:"Green Tea", d:"Plain and clean, no sugar added.", p:295, veg:true},
+      {n:"Black Tea", d:"No milk, just strong leaves and water.", p:275, veg:true},
+      {n:"Kulhad Chai", d:"Served in a clay cup, earthy aroma.", p:425, veg:true},
+      {n:"Malai Chai", d:"Topped with a thick layer of cream.", p:450, veg:true}
+    ]
+  },
+  {
+    id:"coffee", name:"Coffee", sub:"From filter kaapi to the espresso bar",
+    items:[
+      {n:"Filter Coffee", d:"South Indian style, frothed by hand.", p:395, veg:true},
+      {n:"Irani Coffee", d:"Old cafe recipe, roasted dark.", p:425, veg:true},
+      {n:"Cappuccino", d:"Espresso, steamed milk, thick foam.", p:495, veg:true},
+      {n:"Cafe Latte", d:"Smooth and milky, light on bitterness.", p:525, veg:true},
+      {n:"Espresso", d:"A short, sharp shot for purists.", p:375, veg:true},
+      {n:"Americano", d:"Espresso lengthened with hot water.", p:425, veg:true},
+      {n:"Mocha", d:"Espresso meets melted dark chocolate.", p:575, veg:true},
+      {n:"Hazelnut Coffee", d:"Roasted hazelnut syrup, nutty finish.", p:595, veg:true},
+      {n:"Cold Brew Black", d:"Steeped 18 hours, served over ice.", p:525, veg:true},
+      {n:"Kaapi", d:"Degree coffee in a davara-tumbler.", p:395, veg:true},
+      {n:"Affogato", d:"A shot of espresso over vanilla scoop.", p:650, veg:true},
+      {n:"Baithak Special Coffee", d:"Our secret house blend — ask why it's special.", p:625, veg:true}
+    ]
+  },
+  {
+    id:"cold", name:"Cold Beverages", sub:"For the sun outside and the chatter within",
+    items:[
+      {n:"Masala Cold Coffee", d:"Blended cold coffee, hint of spice.", p:475, veg:true},
+      {n:"Iced Tea (Lemon)", d:"Chilled black tea, fresh lemon.", p:375, veg:true},
+      {n:"Iced Tea (Peach)", d:"Black tea with peach syrup.", p:395, veg:true},
+      {n:"Cold Coffee with Ice Cream", d:"Blended coffee crowned with a scoop.", p:575, veg:true},
+      {n:"Sweet Lassi", d:"Thick curd churned with sugar.", p:350, veg:true},
+      {n:"Mango Lassi", d:"Seasonal mango pulp, churned curd.", p:425, veg:true},
+      {n:"Rose Milk", d:"Chilled milk, rose syrup, old-school pink.", p:350, veg:true},
+      {n:"Badam Milk", d:"Almond-infused chilled milk.", p:475, veg:true},
+      {n:"Nimbu Pani", d:"Fresh lime, mint and a pinch of salt.", p:295, veg:true},
+      {n:"Jaljeera", d:"Tangy cumin-mint cooler.", p:295, veg:true},
+      {n:"Thandai", d:"Festive mix of nuts, milk and spices.", p:495, veg:true},
+      {n:"Falooda", d:"Vermicelli, rose syrup, ice cream, layered tall.", p:625, veg:true},
+      {n:"Virgin Mojito", d:"Mint, lime and soda, no fuss.", p:475, veg:true}
+    ]
+  },
+  {
+    id:"snacks", name:"Snacks", sub:"Straight from the tawa to your table",
+    items:[
+      {n:"Vada Pav", d:"Spiced potato fritter in a soft pav.", p:395, veg:true},
+      {n:"Samosa (2 pcs)", d:"Crisp pastry, spiced potato filling.", p:425, veg:true},
+      {n:"Bun Maska", d:"Soft bun, thick layer of butter.", p:375, veg:true},
+      {n:"Bread Pakora", d:"Stuffed bread slice, deep fried.", p:425, veg:true},
+      {n:"Cutlet Sandwich", d:"Veg cutlet, chutneys, toasted bread.", p:525, veg:true},
+      {n:"Cheese Toast", d:"Grilled bread, melted cheese blend.", p:575, veg:true},
+      {n:"Aloo Tikki", d:"Pan-fried potato patty, tangy chutneys.", p:475, veg:true},
+      {n:"Kanda Bhajji", d:"Onion fritters, crisp and golden.", p:450, veg:true},
+      {n:"Masala Toast", d:"Spiced vegetable stuffing, grilled.", p:550, veg:true},
+      {n:"Club Sandwich", d:"Triple-layered, veg loaded, toasted.", p:695, veg:true},
+      {n:"French Fries", d:"Salted, crisp, served hot.", p:495, veg:true},
+      {n:"Paneer Pakora", d:"Cottage cheese fritters, gram flour batter.", p:675, veg:true},
+      {n:"Dabeli", d:"Sweet-spicy potato filling in a bun.", p:395, veg:true},
+      {n:"Misal Pav", d:"Spicy sprouted curry, pav on the side.", p:625, veg:true}
+    ]
+  },
+  {
+    id:"bakery", name:"Bakery & Biscuits", sub:"To go with your second cup",
+    items:[
+      {n:"Khari Biscuit", d:"Flaky, salted puff pastry.", p:225, veg:true},
+      {n:"Nan Khatai", d:"Crumbly cardamom shortbread.", p:250, veg:true},
+      {n:"Osmania Biscuit", d:"Sweet-salty Hyderabadi classic.", p:275, veg:true},
+      {n:"Mawa Cake (slice)", d:"Dense, milky, lightly spiced cake.", p:395, veg:true},
+      {n:"Bun Butter Jam", d:"Toasted bun, butter and mixed fruit jam.", p:425, veg:true},
+      {n:"Cream Roll", d:"Flaky pastry rolled with sweet cream.", p:325, veg:true},
+      {n:"Plum Cake (slice)", d:"Rum-soaked fruit and nut cake.", p:450, veg:true},
+      {n:"Rusk (3 pcs)", d:"Twice-baked, perfect for dunking.", p:225, veg:true},
+      {n:"Chocolate Pastry", d:"Soft sponge, chocolate ganache.", p:495, veg:true},
+      {n:"Coconut Biscuit", d:"Light, sweet, desiccated coconut.", p:225, veg:true},
+      {n:"Shrewsbury Biscuit", d:"Britannia-style, delicate and sweet.", p:275, veg:true}
+    ]
+  },
+  {
+    id:"specials", name:"Baithak Specials", sub:"Recipes we don't put on other menus",
+    items:[
+      {n:"Baithak Adda Combo", d:"Kadak chai + samosa, our most-ordered pair.", p:795, veg:true},
+      {n:"Irani Chai with Osmania Biscuit", d:"A pairing that's older than the cafe itself.", p:695, veg:true},
+      {n:"Baithak Bun Maska Set", d:"Bun maska with a kulhad chai.", p:775, veg:true},
+      {n:"Old Monk House Blend Coffee", d:"A slow-roasted, house-only blend.", p:895, veg:true},
+      {n:"Heritage Kulhad Chai + Nankhatai", d:"Clay-cup chai with a shortbread biscuit.", p:725, veg:true},
+      {n:"Baithak Signature Cutting Chai", d:"Half-cup, full flavour — cafe tradition.", p:395, veg:true},
+      {n:"Founders' Mix Cold Coffee", d:"The original 1998 recipe, unchanged.", p:925, veg:true},
+      {n:"Baithak Breakfast Platter", d:"Toast, eggs or paneer, and a hot beverage.", p:1250, veg:false},
+      {n:"Storyteller's Snack Box", d:"A little bit of everything on the tawa.", p:1495, veg:true},
+      {n:"Baithak Family Adda Tray", d:"Serves 4 — chai, snacks and something sweet.", p:2495, veg:true},
+      {n:"Chai + Toast Combo", d:"The simplest, most-loved order in the house.", p:725, veg:true}
+    ]
+  },
+  {
+    id:"meals", name:"Light Meals", sub:"When chai alone isn't enough",
+    items:[
+      {n:"Veg Cheese Maggi", d:"Instant noodles loaded with veggies and cheese.", p:695, veg:true},
+      {n:"Bombay Grilled Sandwich", d:"Chutney, veggies, grilled till golden.", p:725, veg:true},
+      {n:"Pav Bhaji", d:"Buttery mashed vegetable curry, soft pav.", p:795, veg:true},
+      {n:"Chole Bhature", d:"Spiced chickpeas, fluffy fried bread.", p:895, veg:true},
+      {n:"Veg Puff", d:"Flaky pastry, spiced vegetable filling.", p:350, veg:true},
+      {n:"Egg Puff", d:"Flaky pastry wrapped around a boiled egg.", p:395, veg:false},
+      {n:"Keema Pav", d:"Minced curry served with buttered pav.", p:895, veg:false},
+      {n:"Bread Omelette", d:"Masala omelette between toasted bread.", p:625, veg:false},
+      {n:"Veg Frankie", d:"Rolled paratha, spiced veg filling.", p:725, veg:true},
+      {n:"Paneer Roll", d:"Grilled paneer, onions, mint chutney, rolled.", p:825, veg:true},
+      {n:"Khichdi Bowl", d:"Comfort rice-lentil bowl, ghee on top.", p:795, veg:true}
+    ]
+  }
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let cart = {}; // key: "sectionId::itemName" -> {name, price, qty}
+
+/* =========================================================
+   RENDER MENU + NAV
+   ========================================================= */
+const tabNav = document.getElementById('tabNav');
+const menuContainer = document.getElementById('menuContainer');
+const controlRefs = {}; // key -> the .card-bottom element for that item's card
+
+menuData.forEach((section, idx) => {
+  const btn = document.createElement('button');
+  btn.textContent = section.name;
+  btn.className = idx===0 ? 'active' : '';
+  btn.onclick = () => {
+    document.getElementById('sec-'+section.id).scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  btn.id = 'tab-'+section.id;
+  tabNav.appendChild(btn);
+
+  const block = document.createElement('div');
+  block.className = 'section-block';
+  block.id = 'sec-'+section.id;
+
+  const head = document.createElement('div');
+  head.className = 'section-head';
+  head.innerHTML = `<h2>${section.name}</h2>`;
+  block.appendChild(head);
+
+  const sub = document.createElement('div');
+  sub.className = 'section-sub';
+  sub.textContent = section.sub;
+  block.appendChild(sub);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  section.items.forEach(item => {
+    const key = section.id + '::' + item.n;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <h3>${item.n}</h3>
+        <span class="price">₹${item.p}</span>
+      </div>
+      <span class="veg">${item.veg ? 'PURE VEG' : 'CONTAINS EGG'}</span>
+      <div class="desc">${item.d}</div>
+      <div class="card-bottom"></div>
+    `;
+    // Keep a direct reference to this card's control slot so we can update it
+    // later without depending on the element already being in the live document.
+    controlRefs[key] = card.querySelector('.card-bottom');
+    grid.appendChild(card);
+    renderCardControl(key, item.n, item.p);
+  });
+
+  block.appendChild(grid);
+  menuContainer.appendChild(block);
+});
+
+function renderCardControl(key, name, price){
+  const el = controlRefs[key];
+  if(!el) return;
+  const qty = cart[key] ? cart[key].qty : 0;
+  if(qty === 0){
+    el.innerHTML = `
+      <div class="qty-picker">
+        <label class="qty-picker-label">Qty</label>
+        <select class="qty-select" id="qs-${cssKey(key)}">
+          ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}">${n}</option>`).join('')}
+        </select>
+        <button class="add-btn" onclick="addToCartWithQty('${escJs(key)}','${escJs(name)}',${price})">+ Add to Cart</button>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="qty-stepper">
+        <button onclick="decrement('${escJs(key)}')" aria-label="Decrease quantity">−</button>
+        <span>${qty}</span>
+        <button onclick="increment('${escJs(key)}','${escJs(name)}',${price})" aria-label="Increase quantity">+</button>
+      </div>
+      <span class="in-cart-tag">In cart</span>`;
+  }
+}
+function cssKey(key){ return key.replace(/[^a-zA-Z0-9]/g,'_'); }
+function escJs(s){ return s.replace(/'/g, "\\'"); }
+
+function addToCartWithQty(key, name, price){
+  const select = document.getElementById('qs-'+cssKey(key));
+  const qtyToAdd = select ? parseInt(select.value, 10) : 1;
+  if(!cart[key]) cart[key] = {name, price, qty:0};
+  cart[key].qty += qtyToAdd;
+  renderCardControl(key, name, price);
+  updateCartUI();
+  flashCartButton();
+}
+function flashCartButton(){
+  const btn = document.querySelector('.cart-btn');
+  btn.style.transform = 'scale(1.08)';
+  setTimeout(() => { btn.style.transform = 'scale(1)'; }, 180);
+}
+
+/* Highlight active tab on scroll */
+const sections = menuData.map(s => document.getElementById('sec-'+s.id));
+window.addEventListener('scroll', () => {
+  let current = menuData[0].id;
+  sections.forEach((sec, i) => {
+    if(sec && sec.getBoundingClientRect().top < 160) current = menuData[i].id;
+  });
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  const activeTab = document.getElementById('tab-'+current);
+  if(activeTab) activeTab.classList.add('active');
+}, {passive:true});
+
+function scrollToMenu(){ document.getElementById('menuTop').scrollIntoView({behavior:'smooth'}); }
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
+function addToCart(key, name, price){
+  if(!cart[key]) cart[key] = {name, price, qty:0};
+  cart[key].qty += 1;
+  renderCardControl(key, name, price);
+  updateCartUI();
+}
+function increment(key, name, price){ addToCart(key, name, price); }
+function decrement(key){
+  if(!cart[key]) return;
+  cart[key].qty -= 1;
+  const name = cart[key].name, price = cart[key].price;
+  if(cart[key].qty <= 0) delete cart[key];
+  renderCardControl(key, name, price);
+  updateCartUI();
+}
+function removeItem(key){
+  delete cart[key];
+  const [sectionId, name] = key.split('::');
+  const section = menuData.find(s=>s.id===sectionId);
+  const item = section ? section.items.find(i=>i.n===name) : null;
+  if(item) renderCardControl(key, item.n, item.p);
+  updateCartUI();
+}
+
+function cartArray(){ return Object.entries(cart).map(([key,v]) => ({key, ...v})); }
+function cartTotal(){ return cartArray().reduce((sum,i) => sum + i.price*i.qty, 0); }
+const GST_RATE = 0.05;
+function gstAmount(){ return cartTotal() * GST_RATE; }
+function cgstAmount(){ return gstAmount() / 2; }
+function sgstAmount(){ return gstAmount() / 2; }
+function grandTotal(){ return cartTotal() + gstAmount(); }
+function money(n){ return '₹' + n.toFixed(2); }
+function cartCount(){ return cartArray().reduce((sum,i) => sum + i.qty, 0); }
+
+function updateCartUI(){
+  document.getElementById('cartCount').textContent = cartCount();
+  const body = document.getElementById('cartBody');
+  const items = cartArray();
+  if(items.length === 0){
+    body.innerHTML = `<div class="empty-cart">Your cart is empty.<br>Add something warm to begin. ☕</div>`;
+    document.getElementById('checkoutBtn').disabled = true;
+  } else {
+    body.innerHTML = items.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h4>${i.name}</h4>
+          <div class="unit">₹${i.price} × ${i.qty} = ₹${i.price*i.qty}</div>
+          <button class="remove" onclick="removeItem('${escJs(i.key)}')">Remove</button>
+        </div>
+        <div class="qty-stepper">
+          <button onclick="decrement('${escJs(i.key)}')">−</button>
+          <span>${i.qty}</span>
+          <button onclick="increment('${escJs(i.key)}','${escJs(i.name)}',${i.price})">+</button>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('checkoutBtn').disabled = false;
+  }
+  document.getElementById('cartSubtotal').textContent = '₹' + cartTotal();
+}
+updateCartUI();
+
+/* =========================================================
+   DRAWER / MODAL CONTROLS
+   ========================================================= */
+function openCart(){
+  document.getElementById('cartDrawer').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function closeAllOverlays(){
+  closeCart();
+  closeCheckout();
+  closeToken();
+}
+
+let orderType = 'Dine-in';
+function selectOrderType(el){
+  document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  orderType = el.dataset.val;
+  document.getElementById('tableField').style.display = orderType === 'Dine-in' ? 'block' : 'none';
+}
+
+function openCheckout(){
+  if(cartCount() === 0) return;
+  closeCart();
+  renderCheckoutSummary();
+  const upi = document.querySelector('.payment-slab[data-pay="UPI"]');
+  if(upi) selectPayment(upi);
+  document.getElementById('checkoutModal').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeCheckout(){
+  document.getElementById('checkoutModal').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function selectPayment(el){
+  document.querySelectorAll('.payment-slab').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  const pay = el.dataset.pay;
+  document.getElementById('payMethod').value = pay;
+  document.getElementById('upiQrField').classList.toggle('show', pay === 'UPI');
+  document.getElementById('netBankingField').classList.toggle('show', pay === 'Net Banking');
+  document.getElementById('counterPayField').classList.toggle('show', pay === 'Cash at Counter' || pay === 'Card at Counter');
+  const online = pay === 'UPI' || pay === 'Net Banking';
+  document.getElementById('paymentVerification').classList.toggle('show', online);
+  document.getElementById('paymentRef').required = online;
+  const state = document.getElementById('verificationState');
+  state.textContent = online ? 'Required for online payment' : 'Not required';
+  state.classList.remove('error');
+  if(!online) document.getElementById('paymentRef').value = '';
+}
+async function copyPaymentText(text, btn){
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent; btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = old, 1200);
+  } catch {
+    window.prompt('Copy this value:', text);
+  }
+}
+function renderCheckoutSummary(){
+  const items = cartArray();
+  const rows = items.map(i => `<div class="row"><span>${i.name} × ${i.qty}</span><span>₹${i.price*i.qty}</span></div>`).join('');
+  document.getElementById('checkoutSummary').innerHTML = rows + `
+    <div class="tax-divider"></div>
+    <div class="row"><span>Subtotal</span><span>${money(cartTotal())}</span></div>
+    <div class="row tax-row"><span>CGST (2.5%)</span><span>${money(cgstAmount())}</span></div>
+    <div class="row tax-row"><span>SGST (2.5%)</span><span>${money(sgstAmount())}</span></div>
+    <div class="row total"><span>Total payable</span><span>${money(grandTotal())}</span></div>`;
+  document.getElementById('upiPayAmount').textContent = money(grandTotal());
+  document.getElementById('bankPayAmount').textContent = money(grandTotal());
+}
+
+function showOrderToast(token, onlinePayment){
+  const toast = document.getElementById('orderToast');
+  const text = document.getElementById('orderToastText');
+  if(!toast || !text) return;
+  text.textContent = onlinePayment ? `${token} placed · payment submitted for verification.` : `${token} placed · payment due at counter.`;
+  toast.classList.add('show');
+  clearTimeout(window.__baithakToastTimer);
+  window.__baithakToastTimer = setTimeout(() => toast.classList.remove('show'), 5000);
+}
+
+function closeToken(){
+  document.getElementById('tokenModal').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function printReceipt(){
+  window.print();
+}
+
+
+function placeOrder(e){
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const table = document.getElementById('tableNo').value.trim();
+  const pay = document.getElementById('payMethod').value;
+  const note = document.getElementById('custNote').value.trim();
+  const paymentRef = document.getElementById('paymentRef').value.trim();
+  const onlinePayment = pay === 'UPI' || pay === 'Net Banking';
+  if (onlinePayment && paymentRef.length < 6) {
+    const state = document.getElementById('verificationState');
+    state.textContent = 'Enter a valid transaction/reference ID';
+    state.classList.add('error');
+    document.getElementById('paymentRef').focus();
+    return false;
+  }
+
+  const token = 'BTK-' + Math.floor(1000 + Math.random()*9000);
+  const items = cartArray();
+
+  document.getElementById('tokenNumber').textContent = token;
+  document.getElementById('tokenDetails').innerHTML = `
+    <div class="row"><span>Name</span><span>${name}</span></div>
+    <div class="row"><span>Phone</span><span>${phone}</span></div>
+    <div class="row"><span>Order type</span><span>${orderType}</span></div>
+    ${orderType==='Dine-in' && table ? `<div class="row"><span>Seating</span><span>${table}</span></div>` : ''}
+    <div class="row"><span>Payment</span><span>${pay}</span></div>
+    <div class="row"><span>Payment status</span><span>${onlinePayment ? 'Submitted for verification' : 'Pay at counter'}</span></div>
+    ${onlinePayment ? `<div class="row"><span>Reference</span><span>${paymentRef}</span></div>` : ''}
+    <div class="row"><span>Items</span><span>${items.reduce((s,i)=>s+i.qty,0)}</span></div>
+    <div class="row"><span>Subtotal</span><span>${money(cartTotal())}</span></div>
+    <div class="row"><span>CGST (2.5%)</span><span>${money(cgstAmount())}</span></div>
+    <div class="row"><span>SGST (2.5%)</span><span>${money(sgstAmount())}</span></div>
+    <div class="row" style="font-weight:700;"><span>Total</span><span>${money(grandTotal())}</span></div>
+    ${note ? `<div class="row"><span>Note</span><span>${note}</span></div>` : ''}
+  `;
+
+  closeCheckout();
+  document.getElementById('tokenModal').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+  showOrderToast(token, onlinePayment);
+
+  // reset cart
+  cart = {};
+  updateCartUI();
+  menuData.forEach(section => section.items.forEach(item => renderCardControl(section.id+'::'+item.n, item.n, item.p)));
+  document.getElementById('checkoutForm').reset();
+
+  return false;
+}
+
+/* =========================================================
+   CHATBOT (rule-based)
+   ========================================================= */
+const chatBody = document.getElementById('chatBody');
+const quickRepliesEl = document.getElementById('quickReplies');
+let chatGreeted = false;
+
+const quickReplyOptions = ["What's popular?", "Timings?", "Do you deliver?", "Vegetarian options?"];
+
+function toggleChat(){
+  const win = document.getElementById('chatWindow');
+  win.classList.toggle('show');
+  if(win.classList.contains('show')) openChatFirstTime();
+}
+function openChat(){
+  document.getElementById('chatWindow').classList.add('show');
+  openChatFirstTime();
+}
+function openChatFirstTime(){
+  if(chatGreeted) return;
+  chatGreeted = true;
+  addBotMsg("Namaste! 🙏 Welcome to Baithak — pull up a chair. I'm Baithak Bot, here to help with the menu, timings or your order. What can I get you?");
+  renderQuickReplies();
+}
+
+function renderQuickReplies(){
+  quickRepliesEl.innerHTML = quickReplyOptions.map(q => `<button onclick="quickAsk('${escJs(q)}')">${q}</button>`).join('');
+}
+function quickAsk(q){
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function addBotMsg(text){
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function addUserMsg(text){
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  addUserMsg(text);
+  input.value = '';
+  setTimeout(() => addBotMsg(botReply(text)), 400);
+}
+
+function botReply(msg){
+  const t = msg.toLowerCase();
+  if(t.includes('hour') || t.includes('time') || t.includes('open') || t.includes('close')){
+    return "We're open every day from 7:00 AM to 11:00 PM. Come by anytime for a chai!";
+  }
+  if(t.includes('deliver')){
+    return "Right now Baithak is dine-in and takeaway only — no delivery yet, but the cafe's worth the walk!";
+  }
+  if(t.includes('veg') && !t.includes('non')){
+    return "Most of our menu is pure vegetarian — look for the 'PURE VEG' tag on each card. Only the Breakfast Platter, Egg Puff, Keema Pav and Bread Omelette contain egg or meat.";
+  }
+  if(t.includes('popular') || t.includes('recommend') || t.includes('best') || t.includes('special')){
+    return "Try the Baithak Adda Combo (chai + samosa) or our Founders' Mix Cold Coffee — both cafe favourites since day one, listed under 'Baithak Specials'.";
+  }
+  if(t.includes('price') || t.includes('cost') || t.includes('₹') || t.includes('rupee')){
+    return "Our premium menu currently ranges from ₹225 for bakery bites to ₹2,495 for the Baithak Family Adda Tray. Every item has its price right on the menu card.";
+  }
+  if(t.includes('cart') || t.includes('order') || t.includes('checkout')){
+    return "You can add items using the '+ Add' button on any card, then tap the Cart button up top to review and checkout. You'll get a token number once your order's placed!";
+  }
+  if(t.includes('token')){
+    return "Once you checkout, we'll generate a unique token number like BTK-1234 — just quote it at the counter to collect your order.";
+  }
+  if(t.includes('location') || t.includes('address') || t.includes('where')){
+    return "We're at 12, Heritage Lane, Old Market Road — see the footer for the full address and contact details.";
+  }
+  if(t.includes('wifi')){
+    return "Yes, free WiFi is on the house — ask any staff member for the password.";
+  }
+  if(t.includes('thank')){
+    return "Always a pleasure. Come back soon for another cup!";
+  }
+  if(t.includes('hi') || t.includes('hello') || t.includes('namaste') || t.includes('hey')){
+    return "Hello there! Looking for chai, coffee, or something to nibble on?";
+  }
+  return "I might not have that answer just yet, but our staff at the counter certainly will! Meanwhile, feel free to browse the menu above.";
+}
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module" src="three-scene.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
